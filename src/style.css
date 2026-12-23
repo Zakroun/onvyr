@@ -28,7 +28,7 @@ header {position:absolute;inset:0 0 auto;height:clamp(86px,8vw,140px);z-index:2}
 .wordmark {display:block;width:clamp(122px,9.4vw,176px)}
 nav {gap:3.2vw}
 header a,footer a {display:grid;align-items:center;min-height:44px;position:relative}
-nav a:after,footer a:last-child:after {content:'';position:absolute;bottom:6px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+nav a:after,footer>a:last-child:after {content:'';position:absolute;bottom:6px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
 nav a:hover:after,footer a:hover:after {transform:scaleX(1)}
 button {display:none}
 section {position:relative;isolation:isolate;padding:var(--space) var(--edge);overflow:clip}
@@ -85,6 +85,8 @@ figcaption {position:absolute;bottom:8%;left:-12%;background:var(--ink);color:va
 #headphone span {color:var(--metal)}
 footer {border-top:1px solid #ffffff42;padding-block:32px}
 footer p {color:var(--metal)}
+footer p a {width:fit-content;margin-inline:auto;color:var(--paper);text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--metal)}
+footer p a:hover,footer p a:focus-visible {text-decoration-color:currentColor;text-decoration-thickness:2px}
 footer span {padding:0 .45em}
 
 @media(max-width:1000px) {
@@ -143,6 +145,7 @@ footer span {padding:0 .45em}
   #headphone .photo {width:100vw;margin-left:calc(-1 * var(--edge));aspect-ratio:1/1.09;mask-image:linear-gradient(transparent,black 11% 89%,transparent)}
   footer {flex-wrap:wrap;row-gap:18px}
   footer p {order:1;width:100%;font-size:12px;text-wrap:balance}
+  footer p a {margin-inline:0;font-size:14px}
 }
 
 @media(prefers-reduced-motion:no-preference) {
