@@ -1,0 +1,12 @@
+node_modules/
+.astro/
+dist/
+qa/
+test-results/
+playwright-report/
+blob-report/
+.cache/
+.lighthouseci/
+.vercel/
+.env*
+*.log

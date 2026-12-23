@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-65 -65 130 130">
+<rect x="-65" y="-65" width="130" height="130" fill="#0c0d0f"/>
+<g fill="none" stroke="#f2f2f0" stroke-width="10">
+<path id="half" d="M-57 0A57 57 0 0 1 0-57M-37 42V0A37 37 0 0 1 0-37M-17 0A17 17 0 0 1 0-17M0-27A27 27 0 0 1 27 0" /><use href="#half" transform="rotate(180)"/>
+</g></svg>

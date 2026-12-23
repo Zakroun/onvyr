@@ -1,0 +1,32 @@
+---
+import Wordmark from './Wordmark.astro';
+const links = ['Sound', 'Craft', 'Comfort', 'The headphone'];
+---
+<header>
+  <a href="#top" aria-label="ONVYR home"><Wordmark /></a>
+  <button hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu"><span></span></button>
+  <nav id="navigation" aria-label="Main">
+    {links.map((name,i) => <a href={'#'+(i===3?'headphone':name.toLowerCase())}>{name}</a>)}
+  </nav>
+</header>
+<script>
+  const menu = document.querySelector('header button') as HTMLButtonElement;
+  const header = menu.parentElement!;
+  const toggle = (open: boolean) => menu.setAttribute('aria-expanded', String(open));
+  menu.hidden = false;
+  menu.onclick = () => toggle(menu.getAttribute('aria-expanded') !== 'true');
+  header.querySelectorAll('a').forEach(a => a.onclick = () => toggle(false));
+  header.onkeydown = e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      toggle(false);
+      menu.focus();
+    }
+  };
+  header.addEventListener('focusout', e => {
+    if (!header.contains(e.relatedTarget as Node)) toggle(false);
+  });
+  document.addEventListener('click', e => {
+    if (!header.contains(e.target as Node)) toggle(false);
+  });
+</script>
+

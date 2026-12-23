@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  hero?: boolean;
+}
+const {src, alt, sizes, hero} = Astro.props;
+---
+<div class="photo" data-depth>
+  <Image src={src} alt={alt} sizes={sizes} quality={90}
+    widths={[420, 680, 900, src.width].filter(w => w <= src.width)}
+    loading={hero ? 'eager' : 'lazy'} fetchpriority={hero ? 'high' : 'auto'} />
+</div>

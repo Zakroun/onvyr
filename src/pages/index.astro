@@ -1,0 +1,97 @@
+---
+import Navigation from '../components/Navigation.astro';
+import Photo from '../components/Photo.astro';
+import Acoustic from '../components/Acoustic.astro';
+import Wordmark from '../components/Wordmark.astro';
+import hero from '../../references/assets/hero-headphones.webp';
+import detail from '../../references/assets/craftsmanship.webp';
+import portrait from '../../references/assets/comfort.webp';
+import product from '../../references/assets/product-reveal.webp';
+import display from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import body from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '../style.css';
+
+const title = 'ONVYR — Sound, refined.';
+const description = 'Explore ONVYR, a wireless over-ear headphone concept by Zakaryae Rouane. A study in brushed metal, soft contours and the ritual of listening.';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <meta name="theme-color" content="#0c0d0f"/>
+  <link rel="icon" href="/symbol.svg"/>
+  <link rel="canonical" href={Astro.site}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={Astro.site}/>
+  <meta property="og:image" content={new URL(product.src, Astro.site)}/>
+  <meta property="og:image:alt" content="ONVYR headphones in brushed metal and black"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  {[display,body].map(href => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin/>)}
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <Navigation/>
+  <main id="main">
+    <section class="hero">
+      <Photo src={hero} alt="Front view of ONVYR headphones with a black padded arch and silver earcups" sizes="(max-width: 700px) 100vw, 65vw" hero/>
+      <h1><span>Sound,</span> <span class="outline">refined.</span></h1>
+      <p>Wireless over-ear headphones.<br/>Brushed metal. Soft contours.<br/>A quieter kind of presence.</p>
+      <a class="scroll label" href="#sound" aria-label="Scroll to sound experience">Scroll <span aria-hidden="true">↓</span></a>
+    </section>
+    <section id="sound" class="light">
+      <Acoustic/>
+      <p class="label">01 <i></i> Sound experience</p>
+      <h2>Hear <span class="outline">everything.</span></h2>
+      <div class="philosophy">
+        <p>The breath before the first note. A finger sliding along a string. The room still ringing after the last chord.</p>
+        <p>At ONVYR, we start with those small moments. Every design decision comes back to one idea — leave more room for the music.</p>
+      </div>
+    </section>
+    <section id="craft">
+      <Photo src={detail} alt="Close detail of brushed oval shells, articulated hinges and textured cushions" sizes="(max-width: 700px) 100vw, 55vw"/>
+      <div class="heading">
+        <p class="label">02 <i></i> Craftsmanship</p>
+        <h2>Made<br/> to be <span class="outline">felt.</span></h2>
+      </div>
+      <div class="details">
+        <p>Light traces the grain of the shell, from the flat oval face to the curve of the rim. A narrow hinge follows that same line into the headband.</p>
+        <ol>
+          {['Brushed finish', 'Oval earcups', 'Articulated hinges'].map((item,i) =>
+            <li>{item}<span class="label">0{i+1}</span></li>)}
+        </ol>
+      </div>
+    </section>
+    <section id="comfort" class="light">
+      <div class="heading">
+        <p class="label">03 <i></i> Comfort &amp; immersion</p>
+        <h2>Wear it.<br/><span class="outline">Forget it.</span></h2>
+      </div>
+      <figure>
+        <Photo src={portrait} alt="Listener wearing ONVYR headphones outdoors in soft daylight" sizes="(max-width: 700px) 90vw, 52vw"/>
+        <figcaption>In the city.<br/>Inside the<br/>music.</figcaption>
+      </figure>
+      <div class="details">
+        <p>The places that meet the body tell a softer story. Deep black cushions frame the ear, and padding follows the arch across the crown.</p>
+        <p class="label">Soft cushions <i></i> Padded arch</p>
+      </div>
+    </section>
+    <section id="headphone">
+      <p class="label">04 <i></i> The headphone</p>
+      <h2 aria-label="ONVYR"><Wordmark/></h2>
+      <Photo src={product} alt="Three-quarter view of the complete wireless over-ear headphone concept" sizes="(max-width: 700px) 160vw, 90vw"/>
+      <p>Sound, <span>refined.</span></p>
+    </section>
+  </main>
+  <footer>
+    <a href="#top" aria-label="ONVYR home"><Wordmark/></a>
+    <p>Fictional audio concept <span>·</span> Portfolio by Zakaryae Rouane</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <script src="../motion.ts"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+---
+const contours = Array.from({length: 32}, (_, i) => {
+  const t = i / 31;
+  return Array.from({length: 121}, (_, j) => {
+    const a = Math.PI * j / 60;
+    const r = 74 + 190*t + Math.sin(Math.PI*t) *
+      (33*Math.sin(3*a + t*4) + 12*Math.cos(5*a - t*3));
+    return (j ? 'L' : 'M') + (r*Math.cos(a)).toFixed(1) + ' ' + (r*Math.sin(a)).toFixed(1);
+  }).join('') + 'Z';
+});
+---
+<svg class="acoustic" viewBox="-280 -280 560 560" fill="none" stroke="currentColor" aria-hidden="true">
+  {contours.map(d => <path d={d} />)}
+</svg>
