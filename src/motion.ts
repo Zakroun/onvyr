@@ -1,6 +1,6 @@
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const photos = document.querySelectorAll<HTMLElement>('[data-depth]');
-const reveals = document.querySelectorAll<HTMLElement>('section[id], section[id] .photo, #craft ol');
+const reveals = document.querySelectorAll<HTMLElement>('section[id], section[id] .photo');
 let frame = 0;
 
 function paint() {

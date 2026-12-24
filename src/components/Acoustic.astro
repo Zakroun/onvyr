@@ -1,5 +1,7 @@
 ---
-const contours = Array.from({length: 32}, (_, i) => {
+interface Props { reuse?: boolean }
+const { reuse } = Astro.props;
+const contours = reuse ? [] : Array.from({length: 32}, (_, i) => {
   const t = i / 31;
   return Array.from({length: 121}, (_, j) => {
     const a = Math.PI * j / 60;
@@ -10,5 +12,9 @@ const contours = Array.from({length: 32}, (_, i) => {
 });
 ---
 <svg class="acoustic" viewBox="-280 -280 560 560" fill="none" stroke="currentColor" aria-hidden="true">
-  {contours.map(d => <path d={d} />)}
+  <g>
+    {reuse ? <use href="#contours"/> : (
+      <g id="contours">{contours.map(d => <path d={d} />)}</g>
+    )}
+  </g>
 </svg>

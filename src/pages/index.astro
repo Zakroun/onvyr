@@ -40,51 +40,27 @@ const description = 'Explore ONVYR, a wireless over-ear headphone concept by Zak
     <section class="hero">
       <Photo src={hero} alt="Front view of ONVYR headphones with a black padded arch and silver earcups" sizes="(max-width: 700px) 100vw, 65vw" hero/>
       <h1><span>Sound,</span> <span class="outline">refined.</span></h1>
-      <p>Wireless over-ear headphones.<br/>Brushed metal. Soft contours.<br/>A quieter kind of presence.</p>
-      <a class="scroll label" href="#sound" aria-label="Scroll to sound experience">Scroll <span aria-hidden="true">↓</span></a>
+      <p>Wireless over-ear headphones</p>
+      <a class="scroll" href="#sound" aria-label="Scroll to sound experience">Scroll <span aria-hidden="true">↓</span></a>
     </section>
-    <section id="sound" class="light">
+    <section id="sound">
       <Acoustic/>
-      <p class="label">01 <i></i> Sound experience</p>
-      <h2>Hear <span class="outline">everything.</span></h2>
-      <div class="philosophy">
-        <p>The breath before the first note. A finger sliding along a string. The room still ringing after the last chord.</p>
-        <p>At ONVYR, we start with those small moments. Every design decision comes back to one idea — leave more room for the music.</p>
-      </div>
+      <h2>Between<br/>notes</h2>
+      <p>Listen for the slide of a finger along a string. When the last chord fades, listen again for the room around it.</p>
     </section>
     <section id="craft">
       <Photo src={detail} alt="Close detail of brushed oval shells, articulated hinges and textured cushions" sizes="(max-width: 700px) 100vw, 55vw"/>
-      <div class="heading">
-        <p class="label">02 <i></i> Craftsmanship</p>
-        <h2>Made<br/> to be <span class="outline">felt.</span></h2>
-      </div>
-      <div class="details">
-        <p>Light traces the grain of the shell, from the flat oval face to the curve of the rim. A narrow hinge follows that same line into the headband.</p>
-        <ol>
-          {['Brushed finish', 'Oval earcups', 'Articulated hinges'].map((item,i) =>
-            <li>{item}<span class="label">0{i+1}</span></li>)}
-        </ol>
-      </div>
+      <h2>From shell<br/>to hinge</h2>
+      <p>Light picks out the grain of the brushed metal across each oval earcup. Follow the curve of the rim up to the narrow hinge where the shell meets the headband.</p>
     </section>
     <section id="comfort" class="light">
-      <div class="heading">
-        <p class="label">03 <i></i> Comfort &amp; immersion</p>
-        <h2>Wear it.<br/><span class="outline">Forget it.</span></h2>
-      </div>
-      <figure>
-        <Photo src={portrait} alt="Listener wearing ONVYR headphones outdoors in soft daylight" sizes="(max-width: 700px) 90vw, 52vw"/>
-        <figcaption>In the city.<br/>Inside the<br/>music.</figcaption>
-      </figure>
-      <div class="details">
-        <p>The places that meet the body tell a softer story. Deep black cushions frame the ear, and padding follows the arch across the crown.</p>
-        <p class="label">Soft cushions <i></i> Padded arch</p>
-      </div>
+      <h2>A softer fit</h2>
+      <Photo src={portrait} alt="Listener wearing ONVYR headphones outdoors in soft daylight" sizes="(max-width: 700px) 90vw, 53vw"/>
+      <p>Inside the metal frame, deep black cushions wrap around the ears. The same soft padding follows the arch of the headband across the crown.</p>
     </section>
-    <section id="headphone">
-      <p class="label">04 <i></i> The headphone</p>
-      <h2 aria-label="ONVYR"><Wordmark/></h2>
+    <section id="headphone" aria-label="The ONVYR headphone">
+      <Acoustic reuse/>
       <Photo src={product} alt="Three-quarter view of the complete wireless over-ear headphone concept" sizes="(max-width: 700px) 160vw, 90vw"/>
-      <p>Sound, <span>refined.</span></p>
     </section>
   </main>
   <footer>
